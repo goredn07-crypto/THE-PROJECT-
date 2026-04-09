@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project ATHRYX | Global Cyber-Defense Framework</title>
+    <!-- Favicon Logo added here -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'><path d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z'/></svg>">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
@@ -53,6 +59,30 @@
             color: #2563eb;
             font-weight: bold;
         }
+
+        /* New Background Animation */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hero-bg {
+            background: linear-gradient(-45deg, #f8fafc, #e0e7ff, #f1f5f9, #dbeafe);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* Mobile Scrollbar Hide & Terminal Font */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .terminal-text {
+            font-family: 'JetBrains Mono', monospace;
+        }
     </style>
 </head>
 <body class="antialiased overflow-x-hidden selection:bg-blue-200 selection:text-blue-900">
@@ -66,7 +96,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <div class="flex-shrink-0 flex items-center gap-2">
-                    <span class="text-2xl">🛡️</span>
+                    <svg class="h-8 w-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                    </svg>
                     <span class="font-bold text-xl tracking-tighter text-slate-800">ATHRYX</span>
                 </div>
                 <div class="hidden md:flex space-x-8">
@@ -80,61 +112,67 @@
         </div>
     </nav>
 
-    <main class="pt-24 pb-16">
-        <section id="abstract" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-            <div class="text-center max-w-4xl mx-auto">
-                <div class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold tracking-widest mb-4">CONFIDENTIAL WHITE PAPER</div>
-                <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight">PROJECT ATHRYX</h1>
-                <p class="text-xl md:text-2xl font-light text-slate-600 mb-8">A Quantum-Cognitive Framework for Global Cyber-Defense and Threat Eradication.</p>
+    <main class="pt-24 pb-16 relative">
+        <!-- Animated Hero Background -->
+        <div class="absolute top-0 left-0 w-full h-[85vh] hero-bg -z-10" style="clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);"></div>
+
+        <section id="abstract" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20" data-aos="fade-up">
+            <div class="text-center max-w-4xl mx-auto pt-10">
+                <div class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold tracking-widest mb-4 terminal-text" data-aos="zoom-in" data-aos-delay="100">SYSTEM.INIT // AUTHORIZED ACCESS ONLY</div>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight" data-aos="fade-up" data-aos-delay="200">PROJECT ATHRYX</h1>
+                <p class="text-xl md:text-2xl font-light text-slate-600 mb-8" data-aos="fade-up" data-aos-delay="300">A Quantum-Cognitive Framework for Global Cyber-Defense and Threat Eradication.</p>
                 
-                <div class="glass-panel rounded-2xl p-8 text-left mt-10">
-                    <h2 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2 uppercase tracking-wider">Executive Abstract</h2>
-                    <p class="text-slate-600 leading-relaxed mb-4">
-                        In the modern geopolitical landscape, traditional reactive cybersecurity paradigms are systematically failing against machine-speed Advanced Persistent Threats (APTs). The economic toll of global cybercrime threatens the fabric of digital society. 
+                <div class="glass-panel rounded-2xl p-6 md:p-8 text-left mt-10" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center gap-3 mb-4 border-b pb-2">
+                        <div class="h-3 w-3 rounded-full bg-green-500 animate-pulse"></div>
+                        <h2 class="text-lg font-bold text-slate-800 uppercase tracking-wider terminal-text">Research Abstract & Architecture Overview</h2>
+                    </div>
+                    <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-4">
+                        Welcome. I am Atharv Gore, computer scientist and chief architect of this framework. In my analysis of modern topological threat vectors, I've concluded that traditional reactive cybersecurity paradigms—relying on post-breach patching—are systematically failing against machine-speed Advanced Persistent Threats (APTs). The economic toll of global cybercrime threatens the fabric of our digital society.
                     </p>
-                    <p class="text-slate-600 leading-relaxed mb-6">
-                        Project ATHRYX, designed by Atharv Gore, flips the paradigm from reactive defense to proactive, autonomous eradication. Functioning as a "global immune system," it utilizes quantum-resistant encryption, massive-scale AI, and global sensor networks to achieve true Digital Deterrence.
+                    <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+                        I engineered Project ATHRYX to fundamentally invert this paradigm. By leveraging proprietary topological quantum-computing cores and global IoT sensor swarms, ATHRYX functions as a proactive "global immune system." This site serves as the interactive technical white-paper for my life's work: achieving absolute Digital Deterrence.
                     </p>
-                    <div class="flex items-center gap-4 bg-slate-100 p-4 rounded-lg">
-                        <div class="h-12 w-12 rounded-full bg-slate-300 flex items-center justify-center text-xl font-bold text-slate-600">AG</div>
+                    <div class="flex items-center gap-4 bg-slate-100 p-4 rounded-lg border border-slate-200">
+                        <div class="h-12 w-12 min-w-[3rem] rounded-full bg-blue-600 flex items-center justify-center text-xl font-bold text-white shadow-inner">AG</div>
                         <div>
-                            <p class="text-sm font-bold text-slate-900">Atharv Gore</p>
-                            <p class="text-xs text-slate-500">Author & Creator | Published April 2026</p>
+                            <p class="text-sm font-bold text-slate-900 terminal-text">Atharv Gore</p>
+                            <p class="text-xs text-slate-500">Lead Computer Scientist & System Creator</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="hierarchy" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
+        <section id="hierarchy" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24" data-aos="fade-up" data-aos-offset="200">
             <div class="mb-12">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">AI Command Hierarchy</h2>
-                <p class="text-lg text-slate-600 max-w-3xl">
-                    ATHRYX operates as a decentralized ecosystem of specialized artificial intelligences. Explore the modules below to understand how the Apex Orchestrator manages its specialized sub-divisions to process exabytes of telemetry data.
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 terminal-text">1.0 AI Command Hierarchy</h2>
+                <p class="text-base md:text-lg text-slate-600 max-w-3xl">
+                    As an architect of decentralized systems, I designed ATHRYX not as a monolithic program, but as a sprawling ecosystem of specialized artificial intelligences. Select a sub-routine below to examine its computational parameters.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <div class="lg:col-span-4 flex flex-col gap-3">
-                    <button class="interactive-tab active text-left px-6 py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm" onclick="updateHierarchy('agent', this)">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                <div class="lg:col-span-4 flex flex-row lg:flex-col gap-3 overflow-x-auto no-scrollbar pb-2 lg:pb-0 snap-x">
+                    <button class="interactive-tab active text-left px-4 py-3 md:px-6 md:py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm flex-shrink-0 snap-start whitespace-nowrap lg:whitespace-normal" onclick="updateHierarchy('agent', this)">
                         👑 ATHRYX'S AGENT
                     </button>
-                    <button class="interactive-tab bg-white text-slate-600 text-left px-6 py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm hover:border-blue-300" onclick="updateHierarchy('panopticon', this)">
+                    <button class="interactive-tab bg-white text-slate-600 text-left px-4 py-3 md:px-6 md:py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm hover:border-blue-300 flex-shrink-0 snap-start whitespace-nowrap lg:whitespace-normal" onclick="updateHierarchy('panopticon', this)">
                         👁️ The Panopticon
                     </button>
-                    <button class="interactive-tab bg-white text-slate-600 text-left px-6 py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm hover:border-blue-300" onclick="updateHierarchy('cognitive', this)">
+                    <button class="interactive-tab bg-white text-slate-600 text-left px-4 py-3 md:px-6 md:py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm hover:border-blue-300 flex-shrink-0 snap-start whitespace-nowrap lg:whitespace-normal" onclick="updateHierarchy('cognitive', this)">
                         🧠 Cognitive Attribution
                     </button>
-                    <button class="interactive-tab bg-white text-slate-600 text-left px-6 py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm hover:border-blue-300" onclick="updateHierarchy('aegis', this)">
+                    <button class="interactive-tab bg-white text-slate-600 text-left px-4 py-3 md:px-6 md:py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm hover:border-blue-300 flex-shrink-0 snap-start whitespace-nowrap lg:whitespace-normal" onclick="updateHierarchy('aegis', this)">
                         🛡️ The Aegis Protocol
                     </button>
-                    <button class="interactive-tab bg-white text-slate-600 text-left px-6 py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm hover:border-blue-300" onclick="updateHierarchy('labyrinth', this)">
+                    <button class="interactive-tab bg-white text-slate-600 text-left px-4 py-3 md:px-6 md:py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm hover:border-blue-300 flex-shrink-0 snap-start whitespace-nowrap lg:whitespace-normal" onclick="updateHierarchy('labyrinth', this)">
                         🗄️ The Labyrinth
                     </button>
                 </div>
 
                 <div class="lg:col-span-8">
-                    <div class="glass-panel rounded-2xl p-8 h-full min-h-[400px]">
+                    <div class="glass-panel rounded-2xl p-6 md:p-8 h-full min-h-[350px] md:min-h-[400px]">
                         <div id="hierarchy-content" class="h-full flex flex-col">
                             <div class="flex items-center gap-3 mb-6">
                                 <span class="text-4xl" id="hc-icon">👑</span>
@@ -154,31 +192,34 @@
             </div>
         </section>
 
-        <section id="omnisight" class="bg-slate-100 border-y border-slate-200 py-24 mb-24">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="mb-12">
-                    <h2 class="text-3xl font-bold text-slate-900 mb-4">OMNI-SIGHT Surveillance Interface</h2>
-                    <p class="text-lg text-slate-600 max-w-3xl">
-                        An AI-managed dashboard projecting a real-time digital twin of the global internet. The visualization below conceptualizes the data streams ATHRYX synthesizes. Interact with the controls to simulate different sensory radar outputs.
+        <section id="omnisight" class="bg-slate-100 border-y border-slate-200 py-24 mb-24 relative overflow-hidden" data-aos="fade-in">
+            <!-- Subtle Dot Pattern Background -->
+            <div class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#2563eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4 terminal-text">2.0 OMNI-SIGHT Surveillance Interface</h2>
+                    <p class="text-base md:text-lg text-slate-600 max-w-3xl">
+                        To interpret exabytes of raw intelligence, I developed OMNI-SIGHT: an AI-managed dashboard projecting a real-time digital twin of the global internet. The simulation below conceptualizes the data streams ATHRYX synthesizes. Interact with the parameters to observe the telemetry outputs.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200" data-aos="fade-up" data-aos-delay="100">
                         <div class="text-xl font-bold text-slate-900 mb-2">Tier 0: Apex Command</div>
                         <p class="text-sm text-slate-600">Unrestricted pan-domain visibility for Atharv Gore and prime directors. Manual override and raw telemetry access.</p>
                     </div>
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200" data-aos="fade-up" data-aos-delay="200">
                         <div class="text-xl font-bold text-slate-900 mb-2">Tier 1: Agency Analysts</div>
                         <p class="text-sm text-slate-600">Operational oversight. Analysts review AI-flagged threats requiring nuance and deploy specific defensive playbooks.</p>
                     </div>
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-t-4 border-t-blue-500">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-t-4 border-t-blue-500" data-aos="fade-up" data-aos-delay="300">
                         <div class="text-xl font-bold text-slate-900 mb-2">Tier 2: Sovereign View</div>
                         <p class="text-sm text-slate-600">Geofenced "Defense-as-a-Service" for allied nations. Automated response restricted to client national borders.</p>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden" data-aos="zoom-in" data-aos-delay="400">
                     <div class="border-b border-slate-100 bg-slate-50 p-4 flex flex-wrap gap-2 justify-center">
                         <button onclick="updateChart('iot')" class="px-4 py-2 text-sm font-bold rounded bg-blue-600 text-white hover:bg-blue-700 transition-colors">IoT Swarm Telemetry</button>
                         <button onclick="updateChart('argus')" class="px-4 py-2 text-sm font-bold rounded bg-slate-200 text-slate-700 hover:bg-slate-300 transition-colors">Project ARGUS (Orbital)</button>
@@ -196,37 +237,37 @@
             </div>
         </section>
 
-        <section id="implementation" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
-            <div class="mb-12">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">Strategic Implementation</h2>
-                <p class="text-lg text-slate-600 max-w-3xl">
-                    Deploying ATHRYX requires a monumental operational rollout integrating software engineering with global diplomacy. Follow the phases below to understand the deployment roadmap.
+        <section id="implementation" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 md:mb-24" data-aos="fade-up">
+            <div class="mb-10 md:mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 terminal-text">3.0 Strategic Implementation Framework</h2>
+                <p class="text-base md:text-lg text-slate-600 max-w-3xl">
+                    Deploying a system of this magnitude requires a monumental operational rollout. I have mapped the integration of software engineering with global diplomacy across five distinct deployment phases.
                 </p>
             </div>
 
-            <div class="flex overflow-x-auto pb-4 mb-8 gap-8 border-b border-slate-200">
-                <button class="interactive-step active pb-2 text-lg whitespace-nowrap" onclick="updatePhase(1, this)">Phase 1: Initialization</button>
-                <button class="interactive-step pb-2 text-lg whitespace-nowrap text-slate-500 hover:text-slate-800" onclick="updatePhase(2, this)">Phase 2: Synergy</button>
-                <button class="interactive-step pb-2 text-lg whitespace-nowrap text-slate-500 hover:text-slate-800" onclick="updatePhase(3, this)">Phase 3: Rollout</button>
-                <button class="interactive-step pb-2 text-lg whitespace-nowrap text-slate-500 hover:text-slate-800" onclick="updatePhase(4, this)">Phase 4: Offensive</button>
-                <button class="interactive-step pb-2 text-lg whitespace-nowrap text-slate-500 hover:text-slate-800" onclick="updatePhase(5, this)">Phase 5: Evolution</button>
+            <div class="flex overflow-x-auto no-scrollbar pb-4 mb-6 md:mb-8 gap-6 md:gap-8 border-b border-slate-200 snap-x">
+                <button class="interactive-step active pb-2 text-base md:text-lg whitespace-nowrap snap-start" onclick="updatePhase(1, this)">Phase 1: Initialization</button>
+                <button class="interactive-step pb-2 text-base md:text-lg whitespace-nowrap text-slate-500 hover:text-slate-800 snap-start" onclick="updatePhase(2, this)">Phase 2: Synergy</button>
+                <button class="interactive-step pb-2 text-base md:text-lg whitespace-nowrap text-slate-500 hover:text-slate-800 snap-start" onclick="updatePhase(3, this)">Phase 3: Rollout</button>
+                <button class="interactive-step pb-2 text-base md:text-lg whitespace-nowrap text-slate-500 hover:text-slate-800 snap-start" onclick="updatePhase(4, this)">Phase 4: Offensive</button>
+                <button class="interactive-step pb-2 text-base md:text-lg whitespace-nowrap text-slate-500 hover:text-slate-800 snap-start" onclick="updatePhase(5, this)">Phase 5: Evolution</button>
             </div>
 
-            <div class="glass-panel p-8 rounded-2xl min-h-[200px] flex items-center">
+            <div class="glass-panel p-6 md:p-8 rounded-2xl min-h-[250px] md:min-h-[200px] flex items-center">
                 <div id="phase-content" class="w-full">
-                    <h3 class="text-2xl font-bold text-slate-900 mb-4">Core Initialization & Infrastructure Establishment</h3>
-                    <p class="text-slate-700 text-lg leading-relaxed">
+                    <h3 class="text-xl md:text-2xl font-bold text-slate-900 mb-4 terminal-text">Core Initialization & Infrastructure Establishment</h3>
+                    <p class="text-slate-700 text-base md:text-lg leading-relaxed">
                         Activation of ATHRYX'S AGENT on proprietary quantum hardware. Base quantum-cryptographic keys are established alongside Tier 0 physical interface facilities. Concurrently, the Panopticon deploys 10 million honeypot nodes across high-risk global sectors.
                     </p>
                 </div>
             </div>
         </section>
 
-        <section id="governance" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-12 text-center max-w-3xl mx-auto">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">Governance & Directives</h2>
-                <p class="text-lg text-slate-600">
-                    A framework wielding global reach demands unbreakable safeguards. ATHRYX is bound by strict, immutable protocols hardcoded by the creator.
+        <section id="governance" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 md:mb-20" data-aos="fade-up">
+            <div class="mb-10 md:mb-12 text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 terminal-text">4.0 Governance & The Asimov Directives</h2>
+                <p class="text-base md:text-lg text-slate-600">
+                    A framework wielding global reach demands unbreakable safeguards to prevent AI deviancy. As the creator, I have hardcoded strict, immutable protocols into the foundational architecture.
                 </p>
             </div>
 
@@ -260,14 +301,27 @@
 
     <footer class="bg-slate-900 text-slate-400 py-12 text-center">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-2xl mb-4">🛡️</div>
+            <div class="flex justify-center items-center gap-2 mb-4 opacity-50">
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                </svg>
+            </div>
             <p class="font-bold text-white mb-2">PROJECT ATHRYX</p>
             <p class="text-sm mb-6">A Quantum-Cognitive Framework for Global Cyber-Defense</p>
             <p class="text-xs">&copy; 2026 Atharv Gore. All rights reserved. Proprietary technology conceptualized and owned by Atharv Gore.</p>
         </div>
     </footer>
 
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
+        // Initialize Animate On Scroll
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50,
+            easing: 'ease-out-cubic'
+        });
+
         const hierarchyData = {
             agent: {
                 icon: "👑",
@@ -358,8 +412,8 @@
 
             const data = phasesData[num];
             document.getElementById('phase-content').innerHTML = `
-                <h3 class="text-2xl font-bold text-slate-900 mb-4">${data.title}</h3>
-                <p class="text-slate-700 text-lg leading-relaxed">${data.desc}</p>
+                <h3 class="text-xl md:text-2xl font-bold text-slate-900 mb-4 terminal-text">${data.title}</h3>
+                <p class="text-slate-700 text-base md:text-lg leading-relaxed">${data.desc}</p>
             `;
         }
 
