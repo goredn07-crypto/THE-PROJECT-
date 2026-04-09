@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project ATHRYX | Global Cyber-Defense Framework</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(203, 213, 225, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        .interactive-tab.active {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+
+        .interactive-step.active {
+            border-bottom: 4px solid #2563eb;
+            color: #2563eb;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Chosen Palette: Clinical White-Hat (Slate 50 background, Slate 800 text, Blue 600 accents, White glass panels) -->
+    <!-- Application Structure Plan: A single-page, scrolling dashboard. It uses a top hero for abstract context, followed by thematic interactive sections: 1. AI Hierarchy (Tabbed interface to explore sub-AIs without overwhelming text), 2. OMNI-SIGHT (Interactive Chart.js simulation to visualize the abstract surveillance concepts), 3. Implementation (Step-through horizontal timeline), 4. Governance (Grid cards). This prioritizes non-linear exploration and chunks the dense white-paper into digestible, interactive modules. -->
+    <!-- Visualization & Content Choices: Report Info -> Sub-AIs | Goal -> Organize/Inform | Viz Method -> Interactive Tabs (HTML/CSS/JS) | Interaction -> Click to reveal details | Justification -> Avoids wall-of-text, allows user-driven exploration. Report Info -> Omni-Sight Capabilities | Goal -> Relationships/Inform | Viz Method -> Chart.js Bubble Chart | Interaction -> Buttons to switch data modes (IoT vs ARGUS) | Justification -> Gives visual weight to theoretical surveillance capabilities without SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="fixed top-0 w-full glass-panel z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <span class="text-2xl">🛡️</span>
+                    <span class="font-bold text-xl tracking-tighter text-slate-800">ATHRYX</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#abstract" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Abstract</a>
+                    <a href="#hierarchy" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Command Hierarchy</a>
+                    <a href="#omnisight" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">OMNI-SIGHT</a>
+                    <a href="#implementation" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Deployment</a>
+                    <a href="#governance" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Governance</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-16">
+        <section id="abstract" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold tracking-widest mb-4">CONFIDENTIAL WHITE PAPER</div>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight">PROJECT ATHRYX</h1>
+                <p class="text-xl md:text-2xl font-light text-slate-600 mb-8">A Quantum-Cognitive Framework for Global Cyber-Defense and Threat Eradication.</p>
+                
+                <div class="glass-panel rounded-2xl p-8 text-left mt-10">
+                    <h2 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2 uppercase tracking-wider">Executive Abstract</h2>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        In the modern geopolitical landscape, traditional reactive cybersecurity paradigms are systematically failing against machine-speed Advanced Persistent Threats (APTs). The economic toll of global cybercrime threatens the fabric of digital society. 
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        Project ATHRYX, designed by Atharv Gore, flips the paradigm from reactive defense to proactive, autonomous eradication. Functioning as a "global immune system," it utilizes quantum-resistant encryption, massive-scale AI, and global sensor networks to achieve true Digital Deterrence.
+                    </p>
+                    <div class="flex items-center gap-4 bg-slate-100 p-4 rounded-lg">
+                        <div class="h-12 w-12 rounded-full bg-slate-300 flex items-center justify-center text-xl font-bold text-slate-600">AG</div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Atharv Gore</p>
+                            <p class="text-xs text-slate-500">Author & Creator | Published April 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hierarchy" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">AI Command Hierarchy</h2>
+                <p class="text-lg text-slate-600 max-w-3xl">
+                    ATHRYX operates as a decentralized ecosystem of specialized artificial intelligences. Explore the modules below to understand how the Apex Orchestrator manages its specialized sub-divisions to process exabytes of telemetry data.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-4 flex flex-col gap-3">
+                    <button class="interactive-tab active text-left px-6 py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm" onclick="updateHierarchy('agent', this)">
+                        👑 ATHRYX'S AGENT
+                    </button>
+                    <button class="interactive-tab bg-white text-slate-600 text-left px-6 py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm hover:border-blue-300" onclick="updateHierarchy('panopticon', this)">
+                        👁️ The Panopticon
+                    </button>
+                    <button class="interactive-tab bg-white text-slate-600 text-left px-6 py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm hover:border-blue-300" onclick="updateHierarchy('cognitive', this)">
+                        🧠 Cognitive Attribution
+                    </button>
+                    <button class="interactive-tab bg-white text-slate-600 text-left px-6 py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm hover:border-blue-300" onclick="updateHierarchy('aegis', this)">
+                        🛡️ The Aegis Protocol
+                    </button>
+                    <button class="interactive-tab bg-white text-slate-600 text-left px-6 py-4 rounded-xl border border-slate-200 font-semibold transition-all shadow-sm hover:border-blue-300" onclick="updateHierarchy('labyrinth', this)">
+                        🗄️ The Labyrinth
+                    </button>
+                </div>
+
+                <div class="lg:col-span-8">
+                    <div class="glass-panel rounded-2xl p-8 h-full min-h-[400px]">
+                        <div id="hierarchy-content" class="h-full flex flex-col">
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="text-4xl" id="hc-icon">👑</span>
+                                <h3 class="text-2xl font-bold text-slate-900" id="hc-title">ATHRYX'S AGENT (The Apex Orchestrator)</h3>
+                            </div>
+                            <div class="bg-blue-50 text-blue-800 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded w-max mb-6" id="hc-role">Supreme Commander</div>
+                            <p class="text-slate-700 text-lg leading-relaxed mb-6" id="hc-desc">
+                                The supreme cognitive intelligence operating on a topological quantum-computing core. It holds multiple potential threat scenarios in quantum superposition, simultaneously calculating millions of attack vectors.
+                            </p>
+                            <div class="mt-auto bg-slate-50 p-6 rounded-xl border border-slate-100">
+                                <h4 class="font-bold text-slate-900 mb-2">Key Capability</h4>
+                                <p class="text-slate-600 text-sm" id="hc-cap">Features an advanced natural-language interface allowing directors to converse naturally and model socioeconomic impacts of potential strikes instantly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="omnisight" class="bg-slate-100 border-y border-slate-200 py-24 mb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">OMNI-SIGHT Surveillance Interface</h2>
+                    <p class="text-lg text-slate-600 max-w-3xl">
+                        An AI-managed dashboard projecting a real-time digital twin of the global internet. The visualization below conceptualizes the data streams ATHRYX synthesizes. Interact with the controls to simulate different sensory radar outputs.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <div class="text-xl font-bold text-slate-900 mb-2">Tier 0: Apex Command</div>
+                        <p class="text-sm text-slate-600">Unrestricted pan-domain visibility for Atharv Gore and prime directors. Manual override and raw telemetry access.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <div class="text-xl font-bold text-slate-900 mb-2">Tier 1: Agency Analysts</div>
+                        <p class="text-sm text-slate-600">Operational oversight. Analysts review AI-flagged threats requiring nuance and deploy specific defensive playbooks.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-t-4 border-t-blue-500">
+                        <div class="text-xl font-bold text-slate-900 mb-2">Tier 2: Sovereign View</div>
+                        <p class="text-sm text-slate-600">Geofenced "Defense-as-a-Service" for allied nations. Automated response restricted to client national borders.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="border-b border-slate-100 bg-slate-50 p-4 flex flex-wrap gap-2 justify-center">
+                        <button onclick="updateChart('iot')" class="px-4 py-2 text-sm font-bold rounded bg-blue-600 text-white hover:bg-blue-700 transition-colors">IoT Swarm Telemetry</button>
+                        <button onclick="updateChart('argus')" class="px-4 py-2 text-sm font-bold rounded bg-slate-200 text-slate-700 hover:bg-slate-300 transition-colors">Project ARGUS (Orbital)</button>
+                        <button onclick="updateChart('predictive')" class="px-4 py-2 text-sm font-bold rounded bg-slate-200 text-slate-700 hover:bg-slate-300 transition-colors">Predictive Heatmaps</button>
+                    </div>
+                    <div class="p-6">
+                        <div class="chart-container">
+                            <canvas id="omniChart"></canvas>
+                        </div>
+                        <p id="chart-context" class="text-center text-sm text-slate-500 mt-6 font-medium">
+                            Displaying simulated background traffic from billions of IoT devices. Clusters indicate potential botnet formations preparing for DDoS attacks.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="implementation" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Strategic Implementation</h2>
+                <p class="text-lg text-slate-600 max-w-3xl">
+                    Deploying ATHRYX requires a monumental operational rollout integrating software engineering with global diplomacy. Follow the phases below to understand the deployment roadmap.
+                </p>
+            </div>
+
+            <div class="flex overflow-x-auto pb-4 mb-8 gap-8 border-b border-slate-200">
+                <button class="interactive-step active pb-2 text-lg whitespace-nowrap" onclick="updatePhase(1, this)">Phase 1: Initialization</button>
+                <button class="interactive-step pb-2 text-lg whitespace-nowrap text-slate-500 hover:text-slate-800" onclick="updatePhase(2, this)">Phase 2: Synergy</button>
+                <button class="interactive-step pb-2 text-lg whitespace-nowrap text-slate-500 hover:text-slate-800" onclick="updatePhase(3, this)">Phase 3: Rollout</button>
+                <button class="interactive-step pb-2 text-lg whitespace-nowrap text-slate-500 hover:text-slate-800" onclick="updatePhase(4, this)">Phase 4: Offensive</button>
+                <button class="interactive-step pb-2 text-lg whitespace-nowrap text-slate-500 hover:text-slate-800" onclick="updatePhase(5, this)">Phase 5: Evolution</button>
+            </div>
+
+            <div class="glass-panel p-8 rounded-2xl min-h-[200px] flex items-center">
+                <div id="phase-content" class="w-full">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4">Core Initialization & Infrastructure Establishment</h3>
+                    <p class="text-slate-700 text-lg leading-relaxed">
+                        Activation of ATHRYX'S AGENT on proprietary quantum hardware. Base quantum-cryptographic keys are established alongside Tier 0 physical interface facilities. Concurrently, the Panopticon deploys 10 million honeypot nodes across high-risk global sectors.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="governance" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Governance & Directives</h2>
+                <p class="text-lg text-slate-600">
+                    A framework wielding global reach demands unbreakable safeguards. ATHRYX is bound by strict, immutable protocols hardcoded by the creator.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 text-4xl opacity-10 group-hover:opacity-20 transition-opacity text-slate-900">⚖️</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">The Asimov-Zero Directive</h3>
+                    <p class="text-slate-600">All AI agents are physically and cryptographically restricted at the kernel level from altering or harming legitimate civilian, corporate, or government data. ATHRYX cannot initiate unprovoked offensive cyberattacks.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 text-4xl opacity-10 group-hover:opacity-20 transition-opacity text-slate-900">🌐</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Jurisdictional Navigation</h3>
+                    <p class="text-slate-600">Aegis countermeasures are strictly defensive. Sinkholing is coordinated via ICANN procedures. Evidence gathering relies on data volunteered by attackers entering honeypots, ensuring strict chain-of-custody.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 text-4xl opacity-10 group-hover:opacity-20 transition-opacity text-slate-900">🛑</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">The Human "Kill-Switch"</h3>
+                    <p class="text-slate-600">While the Agent operates autonomously at machine speed, human sovereignty remains absolute. Tier 0 and Tier 1 operators retain hardware-level kill-switches to instantly sever the system from the global network.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 text-4xl opacity-10 group-hover:opacity-20 transition-opacity text-slate-900">🔗</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">The Transparency Ledger</h3>
+                    <p class="text-slate-600">Every command issued by the Agent and every countermeasure deployed is recorded on a proprietary, immutable blockchain ledger, allowing comprehensive compliance audits by international bodies.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-2xl mb-4">🛡️</div>
+            <p class="font-bold text-white mb-2">PROJECT ATHRYX</p>
+            <p class="text-sm mb-6">A Quantum-Cognitive Framework for Global Cyber-Defense</p>
+            <p class="text-xs">&copy; 2026 Atharv Gore. All rights reserved. Proprietary technology conceptualized and owned by Atharv Gore.</p>
+        </div>
+    </footer>
+
+    <script>
+        const hierarchyData = {
+            agent: {
+                icon: "👑",
+                title: "ATHRYX'S AGENT",
+                role: "Supreme Orchestrator",
+                desc: "The supreme cognitive intelligence operating on a topological quantum-computing core. It holds multiple potential threat scenarios in quantum superposition, simultaneously calculating millions of attack vectors.",
+                cap: "Features an advanced natural-language interface allowing directors to converse naturally and model socioeconomic impacts of potential strikes instantly."
+            },
+            panopticon: {
+                icon: "👁️",
+                title: "The Panopticon",
+                role: "Detection & Deception",
+                desc: "The pervasive sensory network. It utilizes synthetic data generation to deploy millions of active decoy 'honeypots' that flawlessly mimic vulnerable critical infrastructure to trap and silently extract adversary methodology.",
+                cap: "Can simulate anything from a hospital's MRI database to an industrial SCADA system regulating a dam."
+            },
+            cognitive: {
+                icon: "🧠",
+                title: "Cognitive Attribution Engine",
+                role: "Forensic Unmasking",
+                desc: "Bypasses IP spoofing by conducting deep linguistic, structural, and behavioral analysis of malicious code. Identifies compiler artifacts and idiosyncratic coding mistakes using Adversarial Machine Learning.",
+                cap: "Cross-references digital fingerprints against decades of historical malware data to permanently strip away dark web anonymity."
+            },
+            aegis: {
+                icon: "🛡️",
+                title: "The Aegis Protocol",
+                role: "Automated Neutralization",
+                desc: "The tactical response unit. Operates strictly within white-hat legal frameworks to execute counter-strikes authorized by the Agent.",
+                cap: "Autonomously sinkholes C2 servers, intercepts ransomware keys, and reverse-engineers novel zero-day exploits to deploy global hot-patches."
+            },
+            labyrinth: {
+                icon: "🗄️",
+                title: "The Labyrinth",
+                role: "Quantum Containment",
+                desc: "An isolated, dynamic sandbox protected by physical isolation and quantum air-gaps. A 'hall of mirrors' where unprecedented viruses are teleported to safely execute.",
+                cap: "Allows ATHRYX to observe a malware's entire lifecycle and map its protocols without risking a single byte of real-world data."
+            }
+        };
+
+        function updateHierarchy(key, element) {
+            document.querySelectorAll('.interactive-tab').forEach(el => {
+                el.classList.remove('active', 'bg-blue-600', 'text-white');
+                el.classList.add('bg-white', 'text-slate-600');
+            });
+            
+            element.classList.remove('bg-white', 'text-slate-600');
+            element.classList.add('active');
+
+            const data = hierarchyData[key];
+            document.getElementById('hc-icon').innerText = data.icon;
+            document.getElementById('hc-title').innerText = data.title;
+            document.getElementById('hc-role').innerText = data.role;
+            document.getElementById('hc-desc').innerText = data.desc;
+            document.getElementById('hc-cap').innerText = data.cap;
+        }
+
+        const phasesData = {
+            1: {
+                title: "Core Initialization & Infrastructure Establishment",
+                desc: "Activation of ATHRYX'S AGENT on proprietary quantum hardware. Base quantum-cryptographic keys are established alongside Tier 0 physical interface facilities. Concurrently, the Panopticon deploys 10 million honeypot nodes across high-risk global sectors."
+            },
+            2: {
+                title: "Global Data Synergy & Acquisition",
+                desc: "Execution of complex, secure data-sharing agreements with Tier-1 global Internet Service Providers (ISPs) to receive the anonymized network telemetry required for the IoT Swarm function. Establishment of partnerships with commercial aerospace conglomerates."
+            },
+            3: {
+                title: "Sovereign Rollout & Diplomatic Integration",
+                desc: "Engineering the Tier 2 geofencing protocols to ensure strict data sovereignty for allied governments. Establishing dedicated, quantum-encrypted communication pipelines. Conducting simulated 'stress test' attacks to prove capabilities."
+            },
+            4: {
+                title: "The White-Hat Offensive & Eradication",
+                desc: "The transition from passive monitoring to active defense. The Agent begins autonomous identification of botnets. Upon authorization, Aegis executes precision strikes to sever C2 connections, compiling digital evidence for international law enforcement."
+            },
+            5: {
+                title: "Continuous Evolution (The Self-Healing Network)",
+                desc: "ATHRYX enters a state of perpetual self-improvement. The system utilizes generative AI to constantly rewrite its own defensive algorithms, patching hypothetical vulnerabilities in its own code before they can be discovered by adversaries."
+            }
+        };
+
+        function updatePhase(num, element) {
+            document.querySelectorAll('.interactive-step').forEach(el => {
+                el.classList.remove('active', 'text-blue-600', 'border-b-4', 'border-blue-600', 'font-bold');
+                el.classList.add('text-slate-500');
+                el.style.borderBottom = "none";
+            });
+
+            element.classList.remove('text-slate-500');
+            element.classList.add('active');
+
+            const data = phasesData[num];
+            document.getElementById('phase-content').innerHTML = `
+                <h3 class="text-2xl font-bold text-slate-900 mb-4">${data.title}</h3>
+                <p class="text-slate-700 text-lg leading-relaxed">${data.desc}</p>
+            `;
+        }
+
+        let omniChartInstance = null;
+
+        function initChart() {
+            const ctx = document.getElementById('omniChart').getContext('2d');
+            
+            const dataSets = {
+                iot: Array.from({length: 40}, () => ({
+                    x: Math.random() * 100,
+                    y: Math.random() * 100,
+                    r: Math.random() * 10 + 5
+                })),
+                argus: Array.from({length: 15}, () => ({
+                    x: Math.random() * 100,
+                    y: Math.random() * 100,
+                    r: Math.random() * 25 + 10
+                })),
+                predictive: Array.from({length: 80}, () => ({
+                    x: Math.random() * 100,
+                    y: Math.random() * 100,
+                    r: Math.random() * 6 + 2
+                }))
+            };
+
+            omniChartInstance = new Chart(ctx, {
+                type: 'bubble',
+                data: {
+                    datasets: [{
+                        label: 'Simulated Network Anomalies',
+                        data: dataSets.iot,
+                        backgroundColor: 'rgba(37, 99, 235, 0.5)',
+                        borderColor: 'rgb(37, 99, 235)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: {
+                        duration: 1000,
+                        easing: 'easeOutQuart'
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Threat Node [Lat: ${context.raw.y.toFixed(1)}, Lon: ${context.raw.x.toFixed(1)}]`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { display: false, min: 0, max: 100 },
+                        y: { display: false, min: 0, max: 100 }
+                    }
+                }
+            });
+        }
+
+        function updateChart(mode) {
+            const buttons = document.querySelectorAll('#omnisight button');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-slate-200', 'text-slate-700');
+            });
+
+            const activeBtn = Array.from(buttons).find(b => b.getAttribute('onclick').includes(mode));
+            if(activeBtn) {
+                activeBtn.classList.remove('bg-slate-200', 'text-slate-700');
+                activeBtn.classList.add('bg-blue-600', 'text-white');
+            }
+
+            let newData = [];
+            let color = '';
+            let border = '';
+            let contextText = '';
+
+            if (mode === 'iot') {
+                newData = Array.from({length: 40}, () => ({x: Math.random() * 100, y: Math.random() * 100, r: Math.random() * 10 + 5}));
+                color = 'rgba(37, 99, 235, 0.5)';
+                border = 'rgb(37, 99, 235)';
+                contextText = "Displaying simulated background traffic from billions of IoT devices. Clusters indicate potential botnet formations preparing for DDoS attacks.";
+            } else if (mode === 'argus') {
+                newData = Array.from({length: 15}, () => ({x: Math.random() * 100, y: Math.random() * 100, r: Math.random() * 25 + 10}));
+                color = 'rgba(239, 68, 68, 0.5)';
+                border = 'rgb(239, 68, 68)';
+                contextText = "ARGUS Correlation: Highlighting anomalous thermal signatures from LEO satellites, pinpointing physical server farms associated with cyber aggression.";
+            } else if (mode === 'predictive') {
+                newData = Array.from({length: 80}, () => ({x: Math.random() * 100, y: Math.random() * 100, r: Math.random() * 6 + 2}));
+                color = 'rgba(245, 158, 11, 0.5)';
+                border = 'rgb(245, 158, 11)';
+                contextText = "Monte Carlo Modeling: Predicting future targets. Heatmap intensity indicates likelihood of localized infrastructure attacks within 72 hours based on OSINT.";
+            }
+
+            omniChartInstance.data.datasets[0].data = newData;
+            omniChartInstance.data.datasets[0].backgroundColor = color;
+            omniChartInstance.data.datasets[0].borderColor = border;
+            omniChartInstance.update();
+
+            document.getElementById('chart-context').innerText = contextText;
+        }
+
+        window.onload = function() {
+            initChart();
+            
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    nav.classList.add('shadow-sm');
+                } else {
+                    nav.classList.remove('shadow-sm');
+                }
+            });
+        };
+    </script>
+</body>
+</html>
